@@ -44,6 +44,7 @@
   src: url("fonts/Dudu_Calligraphy.ttf") format("truetype");
 }
 
+
 /* ========== Global ========== */
 body {
   color: black;
@@ -135,6 +136,10 @@ textarea {
 
 .grey {
   color: grey
+}
+
+.underline {
+  text-decoration: underline;
 }
 
 .mini-title {
@@ -231,10 +236,9 @@ textarea {
 
 /* Aside L*/
 .sidebar-left {
-  flex: 1.1;
   display: flex;
   flex-direction: column;
-  max-width: calc(100% / 3);
+  width: calc(100% / 4.5);
   overflow: hidden;
 }
 
@@ -288,7 +292,6 @@ textarea {
 
 .social-links {
   margin: var(--gap) 0 var(--gap) 0;
-  grid-template-columns: 1fr 1fr;
 }
 
 .social-link {
@@ -333,16 +336,16 @@ textarea {
 /*TABS*/
 .tabs {
   background: linear-gradient(180deg, rgb(216, 216, 216) 0%, rgba(116, 116, 116, 1) 100%);
-
 }
 
 .tabs ul {
   display: flex;
+  flex-direction: row;
   margin: 0;
   position: relative;
   top: -5.5px;
   height: 17px;
-  min-width: 356px;
+  white-space: nowrap;
 }
 
 .tabs h2 {
@@ -526,7 +529,6 @@ p+p {
   position: relative;
   font-weight: bold;
   color: rgb(0, 0, 0);
-  z-index: 1;
   max-width: min-content;
   white-space: nowrap;
   padding: var(--textpadding);
@@ -571,15 +573,17 @@ p+p {
   padding: var(--padding);
 }
 
+.article .flavortext,
+.article span.caption,
+.article .footer {
+  font-size: 6pt
+}
+
 .article .flavortext {
-  line-height: 0.9;
   margin: 0 3px;
 }
 
-.article span.hashtags,
-.article .footer,
 .article span.caption {
-  font-size: .8em;
   text-align: left;
 }
 
@@ -596,10 +600,7 @@ p+p {
   text-decoration: none;
 }
 
-.article span.caption a:visited {
-  color: grey
-}
-
+.article span.caption a:visited,
 .article span.hashtags {
   color: #36c;
 }
@@ -695,7 +696,7 @@ p+p {
 }
 
 .log img {
-  width: 30%;
+  width: 50%;
   box-shadow: 1px 1px 2px 0px rgba(3, 3, 3, 0.3);
 }
 
@@ -751,7 +752,7 @@ Krisipedia ---------------------------------------------------------------------
   font-family: Georgia, 'Times New Roman', Times, serif;
   height: auto;
   padding-bottom: 10px;
-  line-height: 1em;
+  line-height: 1.1em;
 }
 
 .krisipedia h2::after {
@@ -825,12 +826,18 @@ Krisipedia ---------------------------------------------------------------------
 .krisipedia a::after {
   content: '';
   display: inline-block;
+  position: relative;
+  top: -1px;
   width: 13px;
   height: 13px;
   background-image: url(icons/open.png);
   background-size: contain;
   background-repeat: no-repeat;
   vertical-align: middle;
+}
+
+.krisipedia p a::after {
+  display: none;
 }
 
 .krisipedia .content_text {
@@ -1083,8 +1090,8 @@ a:hover {
   margin: 30px;
 }
 
-.aboutme th, .aboutme
-td {
+.aboutme th,
+.aboutme td {
   border-bottom: 1px solid rgb(223, 228, 231);
   padding: 0;
 }
@@ -1401,6 +1408,107 @@ button.share::before {
 }
 
 
+/*Calendar/unicalendar--------------------------------------------------------------------------------------------------*/
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+}
+
+/* Modal Content */
+.calendarModal-content {
+  font-family:monospace;
+  font-size: 1.1em;
+  position: relative;
+  background-color: #fefefe;
+  border: var(--border);
+  border-style: var(--borderstyle);
+  width: 400px;
+  height: 300px;
+  left: 50px;
+  box-shadow: 2px 2px 3px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+}
+
+/* The Close Button */
+.close {
+  color: #aaaaaa;
+  float: right;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: .6
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#calendarModalheader {
+  background-image:  linear-gradient(rgb(239, 239, 239) 5%, var(--mainbackground)100%);
+  font-weight: bold;
+  padding: 2px;
+  border-radius: 3px 3px 0 0;
+  cursor:grab;
+}
+
+.calendar-inset-container {
+  border: 2px;
+  border-style: var(--innerborderstyle);
+  height: 280px;
+  border-radius: 0 0 3px 3px;
+  overflow: scroll;
+}
+
+.my-calendar {
+  height: 100%;
+  padding: 10px;
+}
+
+.my-calendar .week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.my-calendar .day {
+  margin: 40px 0;
+}
+
+.my-calendar .day:first-child {
+  margin: 0;
+}
+
+.my-calendar .week:not(:first-child) {
+  color: rgb(198, 200, 207);
+}
+
+.my-calendar .week:not(:first-child) .date {
+  border-bottom: 1px solid rgb(198, 200, 207);
+}
+
+.my-calendar .date {
+  border-bottom: 1px solid black;
+  font-weight: bold;
+  -webkit-text-stroke: 2px white;
+  paint-order: stroke fill;
+  margin-bottom: 5px;
+}
+
+.my-calendar .subject {
+  font-size: 1.1em;
+}
+
+.my-calendar .tasks li {
+  margin-left: 20px;
+  list-style: disc;
+  list-style: decimal;
+}
+
+
 /* Aside R*/
 .sidebar-right {
   flex: 1;
@@ -1413,7 +1521,7 @@ button.share::before {
   paint-order: stroke fill;
   text-decoration: none;
   -webkit-text-stroke: 2px var(--mainbackground);
-  color:#36c
+  color: #36c
 }
 
 .bulletin-box {
@@ -1432,9 +1540,9 @@ button.share::before {
   flex-direction: column;
   display: flex;
   align-items: center;
-  padding: 10px 20px;
+  padding: 20px 10px;
   animation: ease-in-out;
-  height: 100%;
+  min-height: 100%;
 }
 
 .sticky-note {
@@ -1446,6 +1554,30 @@ button.share::before {
   gap: 5px;
   transition: 0.2s ease-in-out;
   font-style: italic;
+}
+
+.sticky-note.pad {
+  background-color: white;
+  background-image: linear-gradient(90deg,
+      transparent 29px,
+      #abced4 30px,
+      #abcde4 30px,
+      transparent 30px,
+      transparent 33px,
+      #ffc5d2 33px,
+      #ffc5d2 33px,
+      transparent 34px),
+    linear-gradient(#f7f7f7 1px,
+      transparent 0px);
+  background-size: 100% var(--logbooklineheight);
+}
+
+.sticky-note.pad a {
+  -webkit-text-stroke: 0;
+}
+
+.sticky-note.pad .sticky-text {
+  padding-left: 8px;
 }
 
 .sticky-note a {
@@ -1489,7 +1621,6 @@ button.share::before {
 .sticky-note:nth-child(odd):hover {
   transform: scale(105%);
   box-shadow: 1px 1px 9px rgba(0, 0, 0, 0.4);
-  z-index: 1;
 }
 
 .sticky-note img {
@@ -1511,6 +1642,7 @@ button.share::before {
 }
 
 .changelog {
+  font-family: monospace;
   padding: 0;
   text-align: left;
   height: 100px;
@@ -1708,20 +1840,20 @@ button.share::before {
     display: block;
   }
 
-  .everything a {
-    font-size: var(--fontsize);
-  }
-
   .status-cafe {
     padding: 10px 0;
   }
 
-  .banner-slot iframe {
+  .banner-slot {
     display: none;
   }
 
+  .social-link {
+    height: 20%;
+  }
+
   .sidebar-left {
-    max-width: var(--vpwidth);
+    width: var(--vpwidth);
     max-height: var(--sidebar-left-height-mobile);
     align-items: center;
   }
