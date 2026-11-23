@@ -1411,21 +1411,29 @@ button.share::before {
 /*Calendar/unicalendar--------------------------------------------------------------------------------------------------*/
 
 .modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  /* Stay in place */
+  z-index: 1;
+  /* Sit on top */
 }
 
 /* Modal Content */
+
+.calendarModal-content * {
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 1em;
+}
+
 .calendarModal-content {
-  font-family:monospace;
   font-size: 1.1em;
   position: relative;
   background-color: #fefefe;
   border: var(--border);
   border-style: var(--borderstyle);
-  width: 400px;
-  height: 300px;
+  width: 350px;
+  height: 450px;
   left: 50px;
   box-shadow: 2px 2px 3px 0px rgba(0, 0, 0, 0.1);
   border-radius: 5px;
@@ -1448,24 +1456,27 @@ button.share::before {
 }
 
 #calendarModalheader {
-  background-image:  linear-gradient(rgb(239, 239, 239) 5%, var(--mainbackground)100%);
+  background-image: linear-gradient(rgb(239, 239, 239) 5%, var(--mainbackground)100%);
+  font-size: .9em;
+  color: rgb(62, 62, 62);
   font-weight: bold;
-  padding: 2px;
+  padding: 4px;
   border-radius: 3px 3px 0 0;
-  cursor:grab;
+  cursor: grab;
 }
 
 .calendar-inset-container {
   border: 2px;
+  box-sizing: border-box;
+  padding:10px;
   border-style: var(--innerborderstyle);
-  height: 280px;
+  height: 429px;
   border-radius: 0 0 3px 3px;
   overflow: scroll;
 }
 
 .my-calendar {
   height: 100%;
-  padding: 10px;
 }
 
 .my-calendar .week {
@@ -1502,10 +1513,52 @@ button.share::before {
   font-size: 1.1em;
 }
 
-.my-calendar .tasks li {
+.my-calendar .subject:not(:first-child) {
+  padding-top: 6px;
+}
+
+.my-calendar li {
   margin-left: 20px;
   list-style: disc;
-  list-style: decimal;
+}
+
+.my-calendar li.done {
+  text-decoration: line-through;
+  color: rgb(205, 206, 208);
+}
+
+/*Calendar password*/
+
+#loginForm {
+}
+
+#calendarContainer {
+  display: none;
+}
+
+input[type="password"] {
+  padding: 10px;
+  border: 1px solid #888888;
+  border-radius: 2px;
+}
+
+button.password-submit {
+  padding: 8px 11px;
+  margin-top: 5px;
+  background-color: #797979;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+button.password-submit:hover {
+  background-color: #434343;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
 }
 
 

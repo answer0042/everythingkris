@@ -117,46 +117,82 @@
         </div>
         <div id="calendarModal" class="modal">
           <div class="calendarModal-content">
-            <div id="calendarModalheader">My UniCalendar<span class="close">&times;</span></div>
+            <div id="calendarModalheader" class="inset-text">My UniCalendar<span class="close">&times;</span></div>
             <div class="calendar-inset-container">
-              <div class="my-calendar">
-                <div class="day">
-                  <div class="date">Monday, Nov. 16</div>
-                  <div class="events">
-                    <span class="subject">COBSTRM</span>
-                    <div class="tasks">
-                      <ol>
-                        <li>Department meeting at 2:30pm</li>
-                      </ol>
+              <div id="loginForm">
+                <form id="passwordForm">
+                  <input type="password" id="passwordInput" placeholder="Enter Password" required>
+                  <br>
+                  <button type="button" class="password-submit" onclick="validatePassword()">Access Content</button>
+                </form>
+                <div id="errorMsg" class="error"></div>
+              </div>
+
+              <div id="calendarContainer">
+                <div class="my-calendar">
+                  <div class="day">
+                    <div class="date">Monday, Nov. 23</div>
+                    <div class="events">
+                      <div class="subject">COBSTRM</div>
+                      <ul>
+                        <li>50-item Exam, on Chapter 1-5 (7:30pm)</li>
+                        <li class="done">Study Anki and notes</li>
+                      </ul>
+                      </div>
+                  </div>
+                  <div class="day">
+                    <div class="date">Tuesday, Nov. 24</div>
+                    <div class="events">
+                      <div class="subject">ERRNDS</div>
+                      <ul>
+                        <li>Going brunette in the morning, ft. Sheenah</li>
+                      </ul>
+                      <div class="subject">GEWORLD</div>
+                      <ul>
+                        <li>Presentation (Grp. 6) - Environment</li>
+                      </ul>
+                      <div class="subject">MADINST</div>
+                      <ul>
+                        <li>Group meeting (no class) about paper submission, 6:00pm</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="day">
+                    <div class="date">Wednesday, Nov. 25</div>
+                    <div class="events">
+                      <div class="subject">ANIMO</div>
+                      <ul>
+                        <li>Christmas tree lighting at main square</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="day">
+                    <div class="date">Thursday, Nov. 26</div>
+                    <div class="events">
+                      <div class="subject">MADDANA</div>
+                      <ul>
+                        <li>Data Storytelling submission (7:30pm)</li>
+                      </ul>
+                      <div class="subject">COBSTRM</div>
+                      <ul>
+                        <li>Submit CapLab individual challenge: vision-mission, game file, strategy & performance report</li>
+                        <li>Group: Submit group local company strategy analysis report</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="day">
+                    <div class="date">Friday, Nov. 27</div>
+                    <div class="events">
+                      <div class="subject">COBFSMA</div>
+                      <ul>
+                        <li>Final paper submission</li>
+                      </ul>
                     </div>
                   </div>
                 </div>
-                <div class="day">
-                  <div class="date">Tuesday, Nov. 17</div>
-                  <div class="events">
-                    <span class="subject">ZZ</span>
-                    <div class="tasks">
-                      <ol>
-                        <li>Nature trip</li>
-                      </ol>
-                    </div>
-                  </div>
-                </div>
-                <div class="day">
-                  <div class="date">Wednesday, Nov. 18</div>
-                  <div class="events">
-                  </div>
-                </div>
-                <div class="day">
-                  <div class="date">Thursday, Nov. 19</div>
-                  <div class="events">
-                  </div>
-                </div>
-                <div class="day">
-                  <div class="date">Friday, Nov. 20</div>
-                  <div class="events">
-                  </div>
-                </div>
+
+
+                <button class="password-submit" onclick="logout()">Logout</button>
               </div>
             </div>
           </div>
@@ -1689,6 +1725,7 @@
           <span class="mini-title">Changelog</span>
           <div class="inset-box changelog">
             <ul>
+              <li><b>11/23/26:</b> Added a password to calendar! :D</li>
               <li><b>11/11/26:</b> Added new thing on Krisipedia. Added my new Calendar (check the bulletin)! Fixed some
                 little things around the site.</li>
               <li><b>10/05/26:</b> Added more stuff to my portfolio. New log entry. I think that's it.</li>
