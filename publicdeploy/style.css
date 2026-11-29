@@ -1536,7 +1536,7 @@ button.share::before {
   display: none;
 }
 
-input[type="password"] {
+.calendar-inset-container input[type="password"] {
   padding: 10px;
   border: 1px solid #888888;
   border-radius: 2px;
