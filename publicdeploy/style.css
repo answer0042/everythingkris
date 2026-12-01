@@ -618,18 +618,17 @@ p+p {
 .article .floater {
   width: 50%;
   line-height: 0.9;
+  margin-top: 0;
 }
 
 .article .floater.left {
   float: left;
-  margin: 1em;
-  margin-left: 0;
+  margin: 0 2em 2em 0;
 }
 
 .article .floater.right {
   float: right;
-  margin: 1em;
-  margin-right: 0;
+  margin: 0 0 2em 2em;
 }
 
 .article .footer {
